@@ -1,0 +1,31 @@
+{
+    "name": "Config for eggd_qc_to_workbook",
+    "assay_version": "MYE v3.0.0",
+    "version": "3.0.0",
+    "details": "Labels and order of the rows in the per-sample QC TSV written by eggd_qc_to_workbooks v1.1.1",
+    "changelog": {
+        "v1.0.0": "Initial working version",
+        "v2.0.0": "Compatible with new capture and generate_workbook_v2.10 format",
+        "v2.1.0": "Compatible with generate_workbook_v2.11.1 format",
+        "v2.1.1": "Updated name of sexcheck_file",
+        "v2.2.0": "Added gene depth cell locations",
+        "v3.0.0": "Config v3.0.0 for eggd_qc_to_workbooks v1.1.1: replace cell_locations with tsv_header, tsv_rows and gene_depths for a per-sample QC TSV; add 100x coverage"
+    },
+    "tsv_header": ["Metric", "Value"],
+    "tsv_rows": [
+        {"label": "100x", "metric": "100_coverage"},
+        {"label": "250x", "metric": "250_coverage"},
+        {"label": "Contamination", "metric": "freemix"},
+        {"label": "Total reads M", "metric": "M_reads"},
+        {"label": "Fold 80", "metric": "fold_80"},
+        {"label": "Insert size", "metric": "insert_size"},
+        {"label": "Sex check", "metric": "sex_check"}
+    ],
+    "gene_depths": ["JAK2-V617F"],
+    "multiqc_file_names": {
+        "general_stats_file": "multiqc_general_stats.txt",
+        "hsmetrics_file": "multiqc_picard_HsMetrics.txt",
+        "sexcheck_file": "multiqc_sex_check_table.txt",
+        "somalier_file": "multiqc_somalier_sex_check.txt"
+    }
+}
